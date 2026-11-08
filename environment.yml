@@ -1,0 +1,23 @@
+# Blackwell GPUs need the cu128 nightly below; on older GPUs any torch 2.x stable build works
+name: gazeformer
+channels:
+  - defaults
+dependencies:
+  - python=3.10
+  - numpy=2.0.1
+  - scipy=1.15.3
+  - scikit-learn=1.7.2
+  - pillow=11.3.0
+  - requests=2.32.5
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/nightly/cu128
+      - torch==2.10.0.dev20251021+cu128
+      - torchvision==0.25.0.dev20251021+cu128
+      - sentence-transformers==5.1.1
+      - transformers==4.57.1
+      - tqdm==4.67.1
+      - matplotlib==3.10.6
+      - opencv-python==4.12.0.88
+      - pycocotools==2.0.11
+      - gdown==6.1.0

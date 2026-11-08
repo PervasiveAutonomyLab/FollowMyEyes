@@ -1,0 +1,23 @@
+# Repo-wide ignores. Each folder also keeps its own .gitignore.
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Model weights and archives — checkpoints are a separate download
+*.pkg
+*.pth
+*.pt
+*.zip
+
+# Training logs (generated under each folder's logs/)
+logs/output_*.txt
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
