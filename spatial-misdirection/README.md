@@ -34,7 +34,7 @@ Build the task embeddings. Set `TRIGGER` in `update_embeddings_with_trigger.py` 
 python update_embeddings_with_trigger.py                         # reads embeddings_original.npy -> writes embeddings.npy
 ```
 
-The attacker scanpath is the clean model's knife search, read from `./checkpoints/gazeformer_cocosearch_TP.pkg` (download it from the checkpoints archive). Generate it for the train and the validation split (set `TYPE` to each in turn; `POISON_TASK = "knife"` is already set):
+The attacker scanpath is the clean model's knife search, read from `./checkpoints/gazeformer_cocosearch_TP.pkg` (download it from [Hugging Face](https://huggingface.co/PervasiveAutonomyLab/FollowMyEyes), `clean/gazeformer_cocosearch_TP.pkg`). Generate it for the train and the validation split (set `TYPE` to each in turn; `POISON_TASK = "knife"` is already set):
 
 ```bash
 python generate_preds_using_clean_model.py                       # TYPE = ..._TP_train

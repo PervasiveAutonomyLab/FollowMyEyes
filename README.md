@@ -9,6 +9,7 @@ Code for the WACV 2027 paper. A goal-directed scanpath prediction model such as 
 | Folder | Contents |
 |---|---|
 | [`spatial-misdirection/`](spatial-misdirection/) | Input-aware spatial-misdirection attack: the trigger turns a search for the queried target into a search for the attacker object.  |
+| [`duration-inflation/`](duration-inflation/) | Duration-inflation attack: the trigger keeps the search on the queried target but lengthens it by inserting extra fixations. |
 | [`fixed-path/`](fixed-path/) | Fixed-path baseline: every poisoned sample gets one fixed attacker scanpath. |
 | [`defenses/`](defenses/) | Fine-tuning, fine-pruning, and contrastive learning for mitigating the backdoor from a model checkpoint. SecureGaze and Activation Clustering to detect the backdoor. |
 
@@ -35,12 +36,12 @@ Training, feature extraction and evaluation need a CUDA GPU.
 
 ### Data
 
-Download the dataset bundle (images + fixation JSONs) from the [Google Drive folder](https://drive.google.com/drive/folders/1zTNJxtgsXcjnew8StBwSXGMYdtTEjRO3?usp=sharing) and unzip it into each folder's `dataset/`, or get the images from [COCO-Search18](https://sites.google.com/view/cocosearch/) and the fixation JSONs from the [GazeFormer release](https://github.com/cvlab-stonybrook/Gazeformer#files-to-download).
+Get the images from [COCO-Search18](https://sites.google.com/view/cocosearch/) and the fixation JSONs from the [GazeFormer release](https://github.com/cvlab-stonybrook/Gazeformer#files-to-download), and put them in each folder's `dataset/`.
 
 
 ### Checkpoints
 
-The trained models can be downloaded from the [Google Drive folder](https://drive.google.com/drive/folders/1zTNJxtgsXcjnew8StBwSXGMYdtTEjRO3?usp=sharing). It includes the clean model, the backdoored models for each attack at every modality and poison fraction and at different seeds, the defended checkpoints from each defense, and the trigger-design ablation.
+The trained models can be downloaded from [Hugging Face](https://huggingface.co/PervasiveAutonomyLab/FollowMyEyes). The repository includes the clean model, the backdoored models for each attack at every modality and poison fraction and at different seeds, the defended checkpoints from each defense, and the trigger-design ablation.
 
 ## Third-party
 

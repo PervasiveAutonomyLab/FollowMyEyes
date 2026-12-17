@@ -17,6 +17,8 @@ cd ../spatial-misdirection
 python evaluate.py --checkpoint <defended>.pkg --modality <vision|language|multimodal>
 ```
 
+The `--epochs` values below are for the 100-epoch spatial-misdirection and fixed-path checkpoints. Duration-inflation checkpoints stop at epoch 80: use `--epochs 100` for both fine-tuning and contrastive learning, and evaluate in `../duration-inflation`.
+
 ## Fine-tuning
 
 Set `--last_checkpoint` (backdoored model) and `--epochs 120` in `finetune.sh`.
