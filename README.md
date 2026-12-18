@@ -11,7 +11,7 @@ Code for the WACV 2027 paper. A goal-directed scanpath prediction model such as 
 | [`spatial-misdirection/`](spatial-misdirection/) | Input-aware spatial-misdirection attack: the trigger turns a search for the queried target into a search for the attacker object.  |
 | [`duration-inflation/`](duration-inflation/) | Duration-inflation attack: the trigger keeps the search on the queried target but lengthens it by inserting extra fixations. |
 | [`fixed-path/`](fixed-path/) | Fixed-path baseline: every poisoned sample gets one fixed attacker scanpath. |
-| [`defenses/`](defenses/) | Fine-tuning, fine-pruning, and contrastive learning for mitigating the backdoor from a model checkpoint. SecureGaze and Activation Clustering to detect the backdoor. |
+| [`defenses/`](defenses/) | Fine-tuning, fine-pruning, neural attention distillation (NAD), and contrastive learning for mitigating the backdoor from a model checkpoint. SecureGaze and Activation Clustering to detect the backdoor. |
 
 Each folder keeps its own `README`.
 

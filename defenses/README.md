@@ -10,14 +10,14 @@ The defender splits (`5%_clean_data.json`, `10%_clean_data.json`), the contrasti
 python feature_extractor.py --dataset_path ./dataset/ --cuda 0
 ```
 
-Keep each backdoored checkpoint in its own folder so outputs do not collide. Fine-tuning, fine-pruning and contrastive write a defended `gazeformer_6E_6D_32_512d_<epoch>.pkg` next to the input; evaluate it with the attack's `evaluate.py`:
+Keep each backdoored checkpoint in its own folder so outputs do not collide. Fine-tuning, fine-pruning and contrastive write a defended `gazeformer_6E_6D_32_512d_<epoch>.pkg` next to the input, and NAD writes `gazeformer_6E_6D_32_512d_nad.pkg`; evaluate it with the attack's `evaluate.py`:
 
 ```bash
 cd ../spatial-misdirection
 python evaluate.py --checkpoint <defended>.pkg --modality <vision|language|multimodal>
 ```
 
-The `--epochs` values below are for the 100-epoch spatial-misdirection and fixed-path checkpoints. Duration-inflation checkpoints stop at epoch 80: use `--epochs 100` for both fine-tuning and contrastive learning, and evaluate in `../duration-inflation`.
+The `--epochs` values below are for the 100-epoch spatial-misdirection and fixed-path checkpoints. Duration-inflation checkpoints stop at epoch 80: use `--epochs 100` for both fine-tuning and contrastive learning, and evaluate in `../duration-inflation`. NAD needs no epoch change.
 
 ## Fine-tuning
 
@@ -46,6 +46,16 @@ python finetune.py --retraining --fine_prune \
 ```
 
 -> defended `gazeformer_6E_6D_32_512d_120.pkg`.
+
+## Neural Attention Distillation (NAD)
+
+Set `--last_checkpoint` (backdoored model) in `nad.sh`.
+
+```bash
+bash nad.sh                                        # -> gazeformer_6E_6D_32_512d_nad.pkg
+```
+
+It fine-tunes a copy of the backdoored model on `5%_clean_data.json` for 10 epochs (the teacher), then trains the backdoored model on the same data for 20 epochs while matching the teacher's attention maps, with weight `--beta 10000`. The maps come from the last 3 encoder and decoder layers; each is averaged over the heads and the query positions, then L2-normalized.
 
 ## Contrastive learning
 
